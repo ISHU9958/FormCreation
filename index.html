@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Submission</title>
+  </head>
+
+  <body>
+
+    <form action="/" method="GET" onsubmit="onSubmit(event)" id="form">
+      <div>Name <input type="text" name="name" required /></div>
+      <div>Age <input type="number" name="Age" id="age" required /></div>
+
+      <div>
+        Gender
+        <ul>
+          <li>
+            Male<input
+              type="radio"
+              name="Gender"
+              id="male"
+              value="Male"
+              required
+            />
+          </li>
+          <li>
+            Female<input
+              type="radio"
+              name="Gender"
+              id="female"
+              value="Female"
+            />
+          </li>
+          <li>
+            Other<input type="radio" name="Gender" id="other" value="Other" />
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        Country
+        <select name="Country" id="country">
+          <option value="India">India</option>
+          <option value="USA">USA</option>
+          <option value="Japan">Japan</option>
+          <option value="China">China</option>
+        </select>
+      </div>
+
+      <div>
+        Technological Stack
+
+        <ul>
+          <li>HTML<input type="checkbox" name="stack" id="" value="HTML"/></li>
+          <li>CSS<input type="checkbox" name="stack" id="" value="CSS" /></li>
+          <li>JS<input type="checkbox" name="stack" id="" value="JS" /></li>
+          <li>REACT<input type="checkbox" name="stack" id="" value="REACT" /></li>
+          <li>REACT NATIVE <input type="checkbox" name="stack" id="" value="REACT NATIVE" /></li>
+        </ul>
+      </div>
+
+      <div>
+        <div>Address</div>
+        <textarea name="Address" id="address" required></textarea>
+      </div>
+
+      <div>
+        Telephone <input type="number" name="Number" id="number" required />
+      </div>
+
+      <div>Email <input type="email" name="Email" id="email" required /></div>
+      <div class="btn">
+        <input type="reset" value="Reset" />
+        <input type="submit" value="Submit" />
+      </div>
+
+      <table border="1" cellpadding="10" id="outputTable" style="display: none;">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Country</th>
+            <th>Stack</th>
+            <th>Address</th>
+            <th>Telephone</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+
+        <tbody></tbody>
+      </table>
+    </form>
+
+    <script>
+      function onSubmit(event) {
+        event.preventDefault();
+        var form = document.querySelector("#form");
+        var formdata = new FormData(form);
+        const name = formdata.get("name");
+        const age = formdata.get("Age");
+        const gender = formdata.get("Gender");
+        const country = formdata.get("Country");
+        const address = formdata.get("Address");
+        const phone = formdata.get("Number");
+        const email = formdata.get("Email");
+        const stack = formdata.getAll("stack");
+        
+        if (name.length <= 2) {
+          alert("Please Fill the correct Name");
+          return;
+        }
+        if (age <= 0 || age >= 150) {
+          alert("Please Fill the correct Age");
+          return;
+        }
+        if (phone.length > 11 || phone.length < 10) {
+          alert("Please Fill the correct Telephone No.");
+          return;
+        }
+
+        if (phone.length == 11 && phone[0] !== "0") {
+          alert("Please Fill the correct Telephone No.");
+          return;
+        }
+
+
+        const tbody=document.querySelector('tbody');
+        const row=document.createElement('tr');
+
+        row.innerHTML=`
+            <td>${name}</td>
+            <td>${age}</td>
+            <td>${gender}</td>
+            <td>${country}</td>
+            <td>${stack.join(", ")}</td>
+            <td>${address}</td>
+            <td>${phone}</td>
+            <td>${email}</td>
+        `;
+
+        tbody.appendChild(row);
+        document.querySelector('#outputTable').style.display='table';
+        form.reset();
+      }
+    </script>
+  </body>
+</html>
