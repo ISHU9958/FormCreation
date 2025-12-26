@@ -1,0 +1,287 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+    background: #f3f4f6;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 100%;
+    max-width: 680px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* HEADINGS */
+.heading h2 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.heading p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* LABELS */
+.label-line {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+/* INPUTS */
+input,
+select,
+textarea {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1.5px solid #e5e7eb;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+textarea {
+    height: 120px;
+    padding: 12px;
+    resize: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+}
+
+/* TWO COLUMN */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* RADIO BUTTONS */
+.radio-group {
+    display: flex;
+    gap: 12px;
+}
+
+.radio-group input {
+    display: none;
+}
+
+.radio-group label {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.radio-group label:hover {
+    border-color: #6366f1;
+}
+
+.radio-group input:checked+label {
+    background: #eef2ff;
+    border-color: #6366f1;
+    color: #4338ca;
+}
+
+/* MULTISELECT */
+.multiselect {
+    position: relative;
+    width: 100%;
+}
+
+.select-box {
+    height: 42px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.select-box span {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.options {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    list-style: none;
+    padding: 6px 0;
+    display: none;
+    z-index: 10;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.options li {
+    padding: 10px 14px;
+}
+
+.options li:hover {
+    background: #f3f4f6;
+}
+
+.options input {
+    display: none;
+}
+
+/* BUTTONS */
+.actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+input[type="reset"], input[type="submit"] {
+    height: 44px;
+    padding: 0 28px;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+    
+}
+
+.reset-btn {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+}
+
+.submit-btn {
+    background: #000;
+    color: #fff;
+    border: none;
+}
+
+
+/* ============================= */
+/* RESPONSIVE - MOBILE */
+/* ============================= */
+@media (max-width: 640px) {
+    body {
+        background: #f3f4f6;
+    }
+
+    .container {
+        margin: 0;
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 24px 20px;
+        box-shadow: none;
+    }
+
+    .heading h1 {
+        font-size: 22px;
+    }
+
+    .heading p {
+        font-size: 13px;
+    }
+
+    input,
+    select,
+    textarea {
+        height: 46px;
+        font-size: 15px;
+    }
+
+    textarea {
+        height: 140px;
+    }
+
+    /* Gender → vertical cards */
+    .radio-group {
+        flex-direction: column;
+    }
+
+    .radio-group label {
+        text-align: left;
+        padding: 14px 16px;
+        border-radius: 10px;
+    }
+
+    /* Multiselect */
+    .select-box {
+        height: 46px;
+    }
+
+    .options li {
+        padding: 14px 16px;
+    }
+
+    /* Buttons */
+    .btn {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn input {
+        width: 100%;
+        height: 48px;
+        font-size: 15px;
+    }
+
+    /* Table → scroll on mobile */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* ============================= */
+/* RESPONSIVE - IPAD / TABLET */
+/* ============================= */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .container {
+        max-width: 720px;
+        padding: 32px;
+    }
+
+    input,
+    select,
+    textarea {
+        height: 44px;
+    }
+
+    .radio-group label {
+        padding: 12px 0;
+    }
+
+    .btn input {
+        height: 46px;
+    }
+}
+
